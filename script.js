@@ -82,6 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Iniciar con la luz en el centro por defecto
-    updateLight(window.innerWidth / 2, window.innerHeight / 2);
+    // Iniciar con la luz apuntando exactamente al título
+    const titleElement = document.querySelector('.intro-text h1');
+    if (titleElement) {
+        const rect = titleElement.getBoundingClientRect();
+        // Calculamos el centro exacto del texto del título
+        const titleX = rect.left + rect.width / 2;
+        const titleY = rect.top + rect.height / 2;
+        updateLight(titleX, titleY);
+    } else {
+        // Fallback al centro por si algo falla
+        updateLight(window.innerWidth / 2, window.innerHeight / 2);
+    }
 });
